@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEKAFLOWER</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+</head>
+<body>
+
+<!-- СТРАНИЦА АВТОРИЗАЦИИ -->
+<section id="authPage">
+    <header class="auth-nav">
+        <div class="brand">BEKAFLOWER<span>.</span></div>
+        <span>YOUR DIGITAL SPACE</span>
+    </header>
+
+    <main class="auth-layout">
+        <section class="welcome">
+            <div class="tag">WELCOME TO BEKAFLOWER</div>
+            <h1>Твой мир.<br>Твои возможности.<br><span>Твой стиль.</span></h1>
+            <p>
+                Создай аккаунт, чтобы открыть доступ
+                к нашему пространству и магазину цветов
+                BEKAFLOWER.
+            </p>
+            <div class="welcome-bottom">
+                <span>✦ PERSONAL ACCOUNT</span>
+                <span>EST. 2026</span>
+            </div>
+        </section>
+
+        <section class="auth-card">
+            <div class="card-logo">N</div>
+            <h2 id="authTitle">Добро пожаловать!</h2>
+            <p id="authSubtitle">Войди в свой аккаунт</p>
+
+            <div class="tabs">
+                <button id="loginTab" class="active"
+                    onclick="showAuth('login')">Вход</button>
+                <button id="registerTab"
+                    onclick="showAuth('register')">Регистрация</button>
+            </div>
+
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" id="loginEmail"
+                    placeholder="example@gmail.com" required>
+
+                <label>Пароль</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Введите пароль" required>
+
+                <button type="submit" class="auth-submit">
+                    Войти в аккаунт →
+                </button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+
+            <form id="registerForm" class="hidden">
+                <label>Ваше имя</label>
+                <input type="text" id="regName"
+                    placeholder="Введите имя" required>
+
+                <label>Email</label>
+                <input type="email" id="regEmail"
+                    placeholder="example@gmail.com" required>
+
+                <label>Пароль</label>
+                <input type="password" id="regPassword"
+                    placeholder="Минимум 6 символов" required>
+
+                <label>Повторите пароль</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Повторите пароль" required>
+
+                <button type="submit" class="auth-submit">
+                    Создать аккаунт →
+                </button>
+                <p id="registerMessage" class="message"></p>
+            </form>
+
+            <div class="auth-footer">
+                NEXUS ACCOUNT SYSTEM © 2026
+            </div>
+        </section>
+    </main>
+</section>
+
+
+<!-- МАГАЗИН ЦВЕТОВ -->
+<section id="shopPage" class="hidden">
+
+    <header class="shop-header">
+        <a href="#" class="flower-logo">BEKAFLOWER 🌷</a>
+
+        <nav>
+            <a href="#shopHome">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="shop-user">
+            <span id="userGreeting"></span>
+            <button onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+            <button onclick="logout()" class="logout-btn">Выйти</button>
+        </div>
+    </header>
+
+    <section class="flower-hero" id="shopHome">
+        <div class="flower-hero-text">
+            <span class="eyebrow">ЦВЕТЫ С ЛЮБОВЬЮ</span>
+            <h1>Дарите эмоции,<br><span>а не просто цветы.</span></h1>
+            <p>
+                Красивые букеты для особенных моментов.
+                Создавайте воспоминания вместе с BEKAFLOWER.
+            </p>
+            <a href="#catalog" class="flower-btn">Выбрать букет →</a>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900"
+             alt="Цветочный букет">
+    </section>
+
+    <section class="advantages">
+        <div>🌸 Свежие цветы</div>
+        <div>🚚 Бережная доставка</div>
+        <div>🎁 Красивое оформление</div>
+        <div>💗 Забота о клиентах</div>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <div class="section-title">
+            <span class="eyebrow">НАША КОЛЛЕКЦИЯ</span>
+            <h2>Выбери свой букет</h2>
+            <p>Цветы, которые говорят вместо слов</p>
+        </div>
+
+        <div class="shop-tools">
+            <input id="searchInput" type="text"
+                placeholder="🔍 Найти букет..."
+                oninput="renderProducts()">
+
+            <select id="categoryFilter" onchange="renderProducts()">
+                <option value="all">Все букеты</option>
+                <option value="roses">Розы</option>
+                <option value="tulips">Тюльпаны</option>
+                <option value="peonies">Пионы</option>
+            </select>
+
+            <select id="sortFilter" onchange="renderProducts()">
+                <option value="default">Сортировка</option>
+                <option value="cheap">Сначала дешевле</option>
+                <option value="expensive">Сначала дороже</option>
+            </select>
+        </div>
+
+        <div class="products" id="products"></div>
+    </section>
+
+    <section class="about" id="about">
+        <div>
+            <span class="eyebrow">НАША ИСТОРИЯ</span>
+            <h2>Каждый букет — маленькое произведение искусства.</h2>
+            <p>
+                FLOWER HOUSE — пространство красивых цветов,
+                приятных эмоций и особенных подарков.
+                Мы помогаем создавать моменты, которые хочется помнить.
+            </p>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=800"
+             alt="Цветочная композиция">
+    </section>
+
+    <section class="contacts" id="contacts">
+        <h2>Остались вопросы?</h2>
+        <p>📞 +7 (777) 801-69-67</p>
+        <p>📍 Астана, Казахстан</p>
+    </section>
+
+    <footer>FLOWER HOUSE © 2026 | Все права защищены</footer>
+
+</section>
+
+
+<!-- КОРЗИНА -->
+<div class="overlay hidden" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+    <div class="cart-heading">
+        <h2>Моя корзина</h2>
+        <button onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-bottom">
+        <h3>Итого: <span id="cartTotal">0 ₸</span></h3>
+        <button onclick="openCheckout()" class="order-btn">
+            Оформить заказ
+        </button>
+    </div>
+</aside>
+
+
+<!-- ОФОРМЛЕНИЕ ЗАКАЗА -->
+<div class="modal hidden" id="checkoutModal">
+    <div class="modal-card">
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+        <h2>Оформление заказа</h2>
+        <p>Заполните данные для доставки</p>
+
+        <form id="checkoutForm">
+            <input id="customerName" placeholder="Ваше имя" required>
+            <input id="customerPhone" type="tel"
+                placeholder="Номер телефона" required>
+            <input id="customerAddress" placeholder="Адрес доставки" required>
+            <input id="deliveryDate" type="date" required>
+            <textarea id="orderComment"
+                placeholder="Комментарий к заказу"></textarea>
+            <button type="submit" class="order-btn">
+                Подтвердить заказ
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="nhfi.js"></script>
+</body>
+</html>
